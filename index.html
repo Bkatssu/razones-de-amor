@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razones por las que te amo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #a8519e 0%, #6a3093 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #c94b4b;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .reason-container {
+            margin: 20px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reason {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.8;
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(to right, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .emoji-section {
+            text-align: center;
+            font-size: 4em;
+            margin: 30px 0;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(245, 87, 108, 0.6);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .final-message {
+            text-align: center;
+            font-size: 2em;
+            color: #c94b4b;
+            font-weight: bold;
+            margin: 40px 0;
+            line-height: 1.6;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+    
+    <div class="container" id="mainContainer">
+        <h1>💖 Razones por las que te amo 💖</h1>
+        <div id="content"></div>
+        <div class="button-container">
+            <button id="continueBtn" onclick="showNextReasons()">Continuar</button>
+        </div>
+    </div>
+
+    <script>
+        const reasons = [
+            "Te amo porque eres tú.",
+            "Te amo por tu sonrisa, incluso en días difíciles.",
+            "Te amo por la forma en que miras el mundo.",
+            "Te amo porque tu risa me calma.",
+            "Te amo porque tu voz es mi lugar seguro.",
+            "Te amo porque me haces sentir en casa.",
+            "Te amo por tu paciencia conmigo.",
+            "Te amo por tu manera de amar.",
+            "Te amo porque me inspiras a ser mejor.",
+            "Te amo porque no te rindes fácilmente.",
+            "Te amo por tu fortaleza.",
+            "Te amo por tu sensibilidad.",
+            "Te amo porque sientes profundo.",
+            "Te amo porque eres real.",
+            "Te amo porque no finges ser alguien más.",
+            "Te amo por tu corazón tan bonito.",
+            "Te amo porque te preocupas por los demás.",
+            "Te amo porque siempre intentas dar lo mejor.",
+            "Te amo por tu forma de abrazar.",
+            "Te amo porque en tus brazos todo se calma.",
+            "Te amo por tu mirada sincera.",
+            "Te amo porque me escuchas.",
+            "Te amo porque me entiendes incluso cuando no hablo.",
+            "Te amo porque sabes cuando algo no está bien.",
+            "Te amo porque te importo.",
+            "Te amo porque me eliges.",
+            "Te amo porque confías en mí.",
+            "Te amo porque me apoyas.",
+            "Te amo porque celebras mis logros.",
+            "Te amo porque me levantas cuando caigo.",
+            "Te amo porque no me juzgas.",
+            "Te amo porque aceptas mis errores.",
+            "Te amo porque tienes un alma hermosa.",
+            "Te amo por tu forma de pensar.",
+            "Te amo porque eres inteligente.",
+            "Te amo porque siempre aprendes.",
+            "Te amo porque luchas por tus sueños.",
+            "Te amo porque no te rindes.",
+            "Te amo porque eres valiente.",
+            "Te amo porque sigues adelante aun con miedo.",
+            "Te amo porque tu amor es sincero.",
+            "Te amo porque me haces sentir suficiente.",
+            "Te amo porque me das paz.",
+            "Te amo porque me das esperanza.",
+            "Te amo porque contigo todo tiene sentido.",
+            "Te amo porque haces especiales las cosas simples.",
+            "Te amo porque iluminas mis días.",
+            "Te amo porque eres mi calma.",
+            "Te amo porque eres mi refugio.",
+            "Te amo porque contigo soy yo mismo.",
+            "Te amo porque no tengo que fingir contigo.",
+            "Te amo porque me aceptas tal como soy.",
+            "Te amo porque me haces reír.",
+            "Te amo porque me haces pensar.",
+            "Te amo porque me haces sentir amado.",
+            "Te amo porque me das seguridad.",
+            "Te amo porque me haces sentir importante.",
+            "Te amo porque me haces sentir querido.",
+            "Te amo porque siempre estás cuando te necesito.",
+            "Te amo porque nunca me siento solo contigo.",
+            "Te amo por tu ternura.",
+            "Te amo por tu dulzura.",
+            "Te amo por tu forma de hablar.",
+            "Te amo por tu forma de caminar.",
+            "Te amo por cada gesto tuyo.",
+            "Te amo por cómo cuidas a los tuyos.",
+            "Te amo por tu amor hacia tu familia.",
+            "Te amo porque tienes buenos valores.",
+            "Te amo porque tienes un gran corazón.",
+            "Te amo porque sabes amar bonito.",
+            "Te amo porque incluso enojada sigues siendo tú.",
+            "Te amo porque sabes pedir perdón.",
+            "Te amo porque sabes perdonar.",
+            "Te amo porque intentas mejorar.",
+            "Te amo porque reconoces tus errores.",
+            "Te amo porque aprendes de ellos.",
+            "Te amo porque nunca dejas de intentar.",
+            "Te amo porque confías en el proceso.",
+            "Te amo porque crees en mí.",
+            "Te amo porque me impulsas a creer en mí.",
+            "Te amo porque tus palabras me sanan.",
+            "Te amo porque tus abrazos curan.",
+            "Te amo porque tus besos tranquilizan.",
+            "Te amo porque contigo el tiempo vuela.",
+            "Te amo porque contigo todo es más bonito.",
+            "Te amo porque haces mi vida mejor.",
+            "Te amo porque eres mi compañera.",
+            "Te amo porque caminas a mi lado.",
+            "Te amo porque no me sueltas.",
+            "Te amo porque eliges quedarte.",
+            "Te amo porque no eres perfecta, eres real.",
+            "Te amo por tus virtudes.",
+            "Te amo por tus defectos.",
+            "Te amo por tu autenticidad.",
+            "Te amo porque eres única.",
+            "Te amo porque no hay nadie como tú.",
+            "Te amo porque contigo aprendí a amar mejor.",
+            "Te amo porque contigo aprendí a sentir sin miedo.",
+            "Te amo porque contigo aprendí a cuidar.",
+            "Te amo porque contigo aprendí a quedarme.",
+            "Te amo porque contigo aprendí a luchar.",
+            "Te amo porque contigo aprendí a esperar.",
+            "Te amo porque contigo aprendí a creer.",
+            "Te amo porque contigo aprendí a sanar.",
+            "Te amo porque contigo aprendí a crecer.",
+            "Te amo porque contigo todo vale la pena.",
+            "Te amo porque contigo el futuro no da miedo.",
+            "Te amo porque contigo el presente es suficiente.",
+            "Te amo porque contigo todo es más claro.",
+            "Te amo porque contigo soy feliz.",
+            "Te amo porque me haces sentir amado de verdad.",
+            "Te amo porque sabes cuidar mi corazón.",
+            "Te amo porque respetas mis sentimientos.",
+            "Te amo porque te importan mis emociones.",
+            "Te amo porque te esfuerzas.",
+            "Te amo porque no abandonas.",
+            "Te amo porque luchas por nosotros.",
+            "Te amo porque crees en lo nuestro.",
+            "Te amo porque no te rindes conmigo.",
+            "Te amo porque construyes conmigo.",
+            "Te amo porque sueñas conmigo.",
+            "Te amo porque piensas en un futuro juntos.",
+            "Te amo porque te imaginas a mi lado.",
+            "Te amo porque me incluyes en tu vida.",
+            "Te amo porque me haces parte de tu mundo.",
+            "Te amo porque compartes tus miedos conmigo.",
+            "Te amo porque compartes tus sueños conmigo.",
+            "Te amo porque confías en mí tu corazón.",
+            "Te amo porque me cuidas.",
+            "Te amo porque me proteges.",
+            "Te amo porque te preocupas por mí.",
+            "Te amo porque me preguntas cómo estoy.",
+            "Te amo porque te importa mi día.",
+            "Te amo porque te importo yo.",
+            "Te amo porque sabes estar.",
+            "Te amo porque sabes acompañar.",
+            "Te amo porque sabes amar sin lastimar.",
+            "Te amo porque haces todo con el corazón.",
+            "Te amo porque eres luz.",
+            "Te amo porque eres paz.",
+            "Te amo porque eres calma en mi caos.",
+            "Te amo porque eres hogar.",
+            "Te amo porque eres mi lugar favorito.",
+            "Te amo porque eres mi persona.",
+            "Te amo porque eres mi elección diaria.",
+            "Te amo porque no me canso de ti.",
+            "Te amo porque siempre te elijo.",
+            "Te amo porque te volvería a elegir mil veces.",
+            "Te amo porque contigo quiero quedarme.",
+            "Te amo porque contigo quiero todo.",
+            "Te amo porque contigo aprendí lo que es el amor real.",
+            "Te amo porque contigo el amor se siente sincero.",
+            "Te amo porque contigo el amor se siente seguro.",
+            "Te amo porque contigo el amor no duele.",
+            "Te amo porque contigo el amor se construye.",
+            "Te amo porque contigo el amor se cuida.",
+            "Te amo porque contigo el amor se respeta.",
+            "Te amo porque contigo el amor crece.",
+            "Te amo porque contigo el amor es hogar.",
+            "Te amo porque contigo el amor es verdad.",
+            "Te amo porque eres mi apoyo.",
+            "Te amo porque eres mi fuerza cuando me falta.",
+            "Te amo porque eres mi sonrisa diaria.",
+            "Te amo porque eres mi motivación.",
+            "Te amo porque eres mi tranquilidad.",
+            "Te amo porque eres mi alegría.",
+            "Te amo porque eres mi inspiración.",
+            "Te amo porque eres mi paz favorita.",
+            "Te amo porque eres mi persona favorita.",
+            "Te amo porque eres mi amor.",
+            "Te amo porque incluso en silencio te entiendo.",
+            "Te amo porque incluso de lejos te siento cerca.",
+            "Te amo porque incluso en días grises sigues brillando.",
+            "Te amo porque incluso rota sigues siendo hermosa.",
+            "Te amo porque incluso cansada sigues luchando.",
+            "Te amo porque incluso triste sigues siendo luz.",
+            "Te amo porque incluso dudando sigues creyendo.",
+            "Te amo porque incluso cayendo sigues levantándote.",
+            "Te amo porque incluso llorando sigues amando.",
+            "Te amo porque eres increíble.",
+            "Te amo porque no te rindes contigo misma.",
+            "Te amo porque te esfuerzas cada día.",
+            "Te amo porque eres fuerte aunque no siempre lo veas.",
+            "Te amo porque eres valiosa.",
+            "Te amo porque eres suficiente.",
+            "Te amo porque eres amor.",
+            "Te amo porque eres verdad.",
+            "Te amo porque eres noble.",
+            "Te amo porque eres leal.",
+            "Te amo porque eres honesta.",
+            "Te amo porque eres tú, sin máscaras.",
+            "Te amo porque contigo no hay mentiras.",
+            "Te amo porque contigo hay confianza.",
+            "Te amo porque contigo hay respeto.",
+            "Te amo porque contigo hay amor real.",
+            "Te amo porque contigo hay futuro.",
+            "Te amo porque contigo hay esperanza.",
+            "Te amo porque contigo hay calma.",
+            "Te amo porque contigo hay hogar.",
+            "Te amo porque contigo hay amor.",
+            "Te amo porque llegaste a mi vida.",
+            "Te amo porque cambiaste mi vida.",
+            "Te amo porque mejoraste mi vida.",
+            "Te amo porque iluminaste mi vida.",
+            "Te amo porque llenaste mi vida.",
+            "Te amo porque sanaste partes de mí.",
+            "Te amo porque cuidaste partes de mí.",
+            "Te amo porque amaste partes de mí.",
+            "Te amo porque no te fuiste.",
+            "Te amo porque te quedaste.",
+            "Te amo porque sigues aquí.",
+            "Te amo porque sigues eligiéndome.",
+            "Te amo porque sigues creyendo.",
+            "Te amo porque sigues luchando.",
+            "Te amo porque sigues amando.",
+            "Te amo porque sigues siendo tú.",
+            "Te amo porque no cambies nunca.",
+            "Te amo porque existes.",
+            "Te amo porque eres real.",
+            "Te amo porque eres mi realidad favorita.",
+            "Te amo porque contigo quiero amanecer.",
+            "Te amo porque contigo quiero soñar.",
+            "Te amo porque contigo quiero crecer.",
+            "Te amo porque contigo quiero aprender.",
+            "Te amo porque contigo quiero sanar.",
+            "Te amo porque contigo quiero luchar.",
+            "Te amo porque contigo quiero quedarme.",
+            "Te amo porque contigo quiero todo.",
+            "Te amo porque contigo quiero siempre.",
+            "Te amo porque contigo quiero para siempre.",
+            "Te amo porque eres mi hoy.",
+            "Te amo porque eres mi mañana.",
+            "Te amo porque eres mi siempre.",
+            "Te amo porque eres mi amor más bonito.",
+            "Te amo porque eres mi mejor decisión.",
+            "Te amo porque eres mi casualidad favorita.",
+            "Te amo porque eres mi destino.",
+            "Te amo porque eres mi elección.",
+            "Te amo porque eres mi persona.",
+            "Te amo porque eres mi amor verdadero.",
+            "Te amo porque no hay nadie como tú.",
+            "Te amo porque no quiero a nadie más.",
+            "Te amo porque mi corazón te eligió.",
+            "Te amo porque mi alma te reconoce.",
+            "Te amo porque contigo me siento completo.",
+            "Te amo porque contigo soy feliz.",
+            "Te amo porque contigo soy mejor.",
+            "Te amo porque contigo soy yo.",
+            "Te amo porque simplemente te amo."
+        ];
+
+        const emojis = ["🦋", "💖", "🌹", "✨", "💕", "🌸", "💫", "🌺", "💗", "🎀", "🌷", "💝", "🦄", "🌼", "💞"];
+
+        let currentIndex = 0;
+
+        function createFloatingHearts() {
+            const heartsBg = document.getElementById('heartsBg');
+            const allEmojis = ["🦋", "💖", "🌹", "✨", "💕", "🌸", "💫", "🌺", "💗", "🎀", "🌷", "💝", "🦄", "🌼", "💞"];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = allEmojis[Math.floor(Math.random() * allEmojis.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                    heartsBg.appendChild(heart);
+                }, i * 200);
+            }
+        }
+
+        function showNextReasons() {
+            const content = document.getElementById('content');
+            const btn = document.getElementById('continueBtn');
+            
+            content.classList.add('fade-out');
+            
+            setTimeout(() => {
+                content.innerHTML = '';
+                content.classList.remove('fade-out');
+                content.classList.add('fade-in');
+                
+                let count = 0;
+                const maxReasons = 10;
+                
+                while (count < maxReasons && currentIndex < reasons.length) {
+                    const reasonDiv = document.createElement('div');
+                    reasonDiv.className = 'reason-container';
+                    reasonDiv.style.animationDelay = (count * 0.1) + 's';
+                    
+                    const reasonText = document.createElement('div');
+                    reasonText.className = 'reason';
+                    reasonText.textContent = reasons[currentIndex];
+                    
+                    reasonDiv.appendChild(reasonText);
+                    content.appendChild(reasonDiv);
+                    
+                    currentIndex++;
+                    count++;
+                }
+                
+                if (currentIndex < reasons.length && currentIndex % 10 === 0) {
+                    const emojiDiv = document.createElement('div');
+                    emojiDiv.className = 'emoji-section';
+                    emojiDiv.innerHTML = emojis[Math.floor(currentIndex / 10) % emojis.length].repeat(3);
+                    content.appendChild(emojiDiv);
+                }
+                
+                if (currentIndex >= reasons.length) {
+                    btn.classList.add('hidden');
+                    
+                    const finalMessage = document.createElement('div');
+                    finalMessage.className = 'final-message';
+                    finalMessage.innerHTML = `
+                        💖💖💖<br>
+                        <span style="font-size: 1.2em;">Te amo porque tú eres mi vida,<br>
+                        mi esposa y la única mujer<br>
+                        que quiero en mi vida</span><br>
+                        💖💖💖
+                    `;
+                    content.appendChild(finalMessage);
+                    
+                    createFloatingHearts();
+                }
+                
+                setTimeout(() => {
+                    content.classList.remove('fade-in');
+                }, 500);
+            }, 500);
+        }
+
+        window.onload = function() {
+            showNextReasons();
+        };
+    </script>
+</body>
+</html>
